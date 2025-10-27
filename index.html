@@ -4,13 +4,218 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <link href="./dist/style.css" rel="stylesheet">
+  <!-- This links to the style.css file in your project -->
+  <link href="./dist/style.css" rel="stylesheet"> 
+
+  <!-- Reset -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/modern-normalize@2.0.0/modern-normalize.min.css">
   
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;400;700&display=swap" rel="stylesheet">
   <title>Weather App</title>
 </head>
 <body>
-  <h1 >
-    Hello Tailwind!
-  </h1>
+  <div id="hero">
+    <form role="search" id="search-form">
+      <label for="search-input" class="visually-hidden"></label>
+      <input type="search" id="search-input" name="q" placeholder="Search...">
+      <button type="submit">Search</button>
+    </form>
+
+    <div id="page-title">
+        <p>Explore Weather Forecasts</p>
+        <h1 id="city-name">Search for a City</h1>
+    </div>
+
+    <ul class="accordion">
+        
+        <!-- Today Card -->
+        <li class="accordion--item today opened">
+            <ul class="date">
+                <li class="day-name">Today</li>
+                <li class="numdate">--/--</li>
+            </ul>
+            <div class="temp">
+                <p class="weather-description">Weather</p>
+                <ul class="temp--values">
+                    <li><span class="max-temp">__</span>°</li>
+                    <li><span class="min-temp">__</span>°</li>
+                </ul>
+            </div>
+            <ul class="readings">
+                <li>
+                    <img src="icons/icon-wind@c.svg" alt="Wind">
+                    <p><span class="wind-speed">__</span> km/h</p>
+                    <p>Wind</p>
+                </li>
+                <li>
+                    <img src="icons/icon-humidity@c.svg" alt="Humidity">
+                    <p><span class="humidity">__</span>%</p>
+                    <p>Humidity</p>
+                </li>
+                <li>
+                    <img src="icons/icon-rain@c.svg" alt="Rain">
+                    <p><span class="rain-chance">__</span>%</p>
+                     <p>Rain</p>
+                </li>
+            </ul>
+            <ul class="bottom-temp temp--values">
+                <li><span class="max-temp">__</span>°</li>
+                <li><span class="min-temp">__</span>°</li>
+            </ul>
+        </li>
+
+        <!-- Forecast Card 1 -->
+        <li class="accordion--item day1">
+            <ul class="date">
+                <li class="day-name">Day 1</li>
+                <li class="numdate">--/--</li>
+            </ul>
+            <div class="temp">
+                <p class="weather-description">Weather</p>
+                <ul class="temp--values">
+                    <li><span class="max-temp">__</span>°</li>
+                    <li><span class="min-temp">__</span>°</li>
+                </ul>
+            </div>
+            <ul class="readings">
+                <li>
+                    <img src="icons/icon-wind@c.svg" alt="Wind">
+                    <p><span class="wind-speed">__</span> km/h</p>
+                    <p>Wind</p>
+                </li>
+                <li>
+                    <img src="icons/icon-humidity@c.svg" alt="Humidity">
+                    <p><span class="humidity">__</span>%</p>
+                    <p>Humidity</p>
+                </li>
+                <li>
+                    <img src="icons/icon-rain@c.svg" alt="Rain">
+                    <p><span class="rain-chance">__</span>%</p>
+                    <p>Rain</p>
+                </li>
+            </ul>
+            <ul class="bottom-temp temp--values">
+                <li><span class="max-temp">__</span>°</li>
+                <li><span class="min-temp">__</span>°</li>
+            </ul>
+        </li>
+
+        <!-- Forecast Card 2 -->
+        <li class="accordion--item day2">
+            <ul class="date">
+                <li class="day-name">Day 2</li>
+                <li class="numdate">--/--</li>
+            </ul>
+            <div class="temp">
+                <p class="weather-description">Weather</p>
+                <ul class="temp--values">
+                    <li><span class="max-temp">__</span>°</li>
+                    <li><span class="min-temp">__</span>°</li>
+                </ul>
+            </div>
+            <ul class="readings">
+                <li>
+                    <img src="icons/icon-wind@c.svg" alt="Wind">
+                    <p><span class="wind-speed">__</span> km/h</p>
+                    <p>Wind</p>
+                </li>
+                <li>
+                    <img src="icons/icon-humidity@c.svg" alt="Humidity">
+                    <p><span class="humidity">__</span>%</p>
+                    <p>Humidity</p>
+                </li>
+                <li>
+                    <img src="icons/icon-rain@c.svg" alt="Rain">
+                    <p><span class="rain-chance">__</span>%</p>
+                    <p>Rain</p>
+                </li>
+            </ul>
+            <ul class="bottom-temp temp--values">
+                <li><span class="max-temp">__</span>°</li>
+                <li><span class="min-temp">__</span>°</li>
+            </ul>
+        </li>
+
+        <!-- Forecast Card 3 -->
+        <li class="accordion--item day3">
+            <ul class="date">
+                <li class="day-name">Day 3</li>
+                <li class="numdate">--/--</li>
+            </ul>
+            <div class="temp">
+                <p class="weather-description">Weather</p>
+                <ul class="temp--values">
+                    <li><span class="max-temp">__</span>°</li>
+                    <li><span class="min-temp">__</span>°</li>
+                </ul>
+            </div>
+            <ul class="readings">
+                <li>
+                    <img src="icons/icon-wind@c.svg" alt="Wind">
+                    <p><span class="wind-speed">__</span> km/h</p>
+                    <p>Wind</p>
+                </li>
+                <li>
+                    <img src="icons/icon-humidity@c.svg" alt="Humidity">
+                    <p><span class="humidity">__</span>%</p>
+                    <p>Humidity</p>
+                </li>
+                <li>
+                    <img src="icons/icon-rain@c.svg" alt="Rain">
+                    <p><span class="rain-chance">__</span>%</p>
+                    <p>Rain</p>
+                </li>
+            </ul>
+            <ul class="bottom-temp temp--values">
+                <li><span class="max-temp">__</span>°</li>
+                <li><span class="min-temp">__</span>°</li>
+            </ul>
+        </li>
+
+        <!-- Forecast Card 4 -->
+        <li class="accordion--item day4">
+            <ul class="date">
+                <li class="day-name">Day 4</li>
+                <li class="numdate">--/--</li>
+            </ul>
+            <div class="temp">
+                <p class="weather-description">Weather</p>
+                <ul class="temp--values">
+                    <li><span class="max-temp">__</span>°</li>
+                    <li><span class="min-temp">__</span>°</li>
+                </ul>
+            </div>
+            <ul class="readings">
+                <li>
+                    <img src="icons/icon-wind@c.svg" alt="Wind">
+                    <p><span class="wind-speed">__</span> km/h</p>
+                    <p>Wind</p>
+                </li>
+                <li>
+                    <img src="icons/icon-humidity@c.svg" alt="Humidity">
+                    <p><span class="humidity">__</span>%</p>
+                    <p>Humidity</p>
+                </li>
+                <li>
+                    <img src="icons/icon-rain@c.svg" alt="Rain">
+                    <p><span class="rain-chance">__</span>%</p>
+                    <p>Rain</p>
+                </li>
+            </ul>
+            <ul class="bottom-temp temp--values">
+                <li><span class="max-temp">__</span>°</li>
+                <li><span class="min-temp">__</span>°</li>
+            </ul>
+        </li>
+
+        
+    </ul>
+  </div>
+
+<script src="script.js"></script>
 </body>
 </html>
+
