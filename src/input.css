@@ -2,9 +2,287 @@
 @tailwind components;
 @tailwind utilities;
 
+@layer base {
+  :root {
+      --def-transition-duration: .2s;
 
-@layer component {
-  h1 {
-    font-size: 10rem;
+      --color-cloudy: #5F7C9C;
+      --color-cloudy-shade: #56708c;
+
+      --color-sunny: #3F7ABC;
+      --color-sunny-shade: #396ea9;
+
+      --color-rainy: #26323E;
+      --color-rainy-shade: #222d38;
+
+      --color-thunderstorms: #101C29;
+      --color-thunderstorms-shade: #0e1925;
+  }
+
+  html {
+      font-size: 16px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 120%;
+  }
+
+  img {
+      display: block;
   }
 }
+
+
+@layer component {
+  #hero {
+      background-color: #0e1925;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      gap: 4rem;
+  }
+
+  #hero ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+  }
+
+  #search-form{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 4rem 0;
+      gap: 0.5rem;
+  }
+  #search-form input{
+      border-radius: 99999999px; 
+      border: 1px solid #ccc;  
+      padding: 0.75rem 1.25rem; 
+      font-size: 1rem;
+  }
+  #search-form button{
+      border-radius: 9999px;
+      border: none;           /* Remove default button border */
+      padding: 0.75rem 1.5rem;
+      background-color: #007bff; /* Example background color */
+      color: white;
+      font-size: 1rem;
+      cursor: pointer; 
+  }
+   #search-form button:hover{
+      
+      color: #007bff; /* Example background color */
+      background-color: white;
+      
+  }
+
+  #page-title {
+      width: 80%;
+      margin: 0 auto;
+      color: #ECEFF1;
+      text-align: center;
+  }
+
+  #page-title p {
+      font-size: 1.5625rem;
+      font-weight: 200;
+  }
+
+  #page-title h1 {
+      font-size: 3.0625rem;
+      font-weight: 700;
+  }
+
+  #hero .accordion {
+      width: 100%;
+      margin: 0 ;
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 0 4rem;
+      box-sizing: border-box;
+  }
+  @media (max-width:1244px) {
+      #hero .accordion {         /* <-- Use the SAME specific selector */
+          justify-content: flex-start; /* <-- Overrides 'center' */
+          overflow-x: auto;          /* <-- Enables scrolling */
+      }
+    
+  }
+  .accordion--item p {
+      margin: 0;
+      
+  }
+ 
+  /* --- Card Background Styles --- */
+
+  .today {
+      background: var(--color-cloudy) url(/images/cloudy@c.png);
+  }
+
+  .today .readings li {
+      background-color: var(--color-cloudy-shade);
+  }
+
+  .day1 {
+      background: var(--color-sunny) url(images/sunny@c.png);
+  }
+
+  .day1 .readings li {
+      background-color: var(--color-sunny-shade);
+  }
+
+  .day2 {
+      background: var(--color-rainy) url(images/rainy@c.png);
+  }
+
+  .day2 .readings li {
+      background-color: var(--color-rainy-shade);
+  }
+
+  /* Added styles for day3 */
+  .day3 {
+      background: var(--color-cloudy) url(images/cloudy@c.png);
+  }
+
+  .day3 .readings li {
+      background-color: var(--color-cloudy-shade);
+  }
+
+  .day4 {
+      background: var(--color-thunderstorms) url(images/thunderstorms@c.png);
+  }
+
+  .day4 .readings li {
+      background-color: var(--color-thunderstorms-shade);
+  }
+
+  /* Added styles for day5 */
+  .day5 {
+      background: var(--color-sunny) url(images/sunny@c.png);
+  }
+
+  .day5 .readings li {
+      background-color: var(--color-sunny-shade);
+  }
+
+
+  /* --- Accordion Item Base Styles --- */
+
+  .accordion--item {
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: 200%;
+      border-radius: 1rem;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 30rem;
+      flex: 0 0 10rem; /* Card is 10rem wide when closed */
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: flex-basis var(--def-transition-duration) ease-in-out;
+  }
+
+  .date li:nth-child(1) { /* Selects .day-name */
+      font-size: 1.125rem;
+      margin-bottom: .5rem;
+  }
+
+  .date li:nth-child(2) { /* Selects .numdate */
+      font-size: 0.8125rem;
+  }
+
+  .temp {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      opacity: 0;
+      transition: opacity var(--def-transition-duration) ease-in-out;
+  }
+
+  .temp p { /* Selects .weather-description */
+      font-size: 2.1875rem;
+      font-weight: 200;
+      margin-bottom: .5rem;
+  }
+
+  .temp--values {
+      display: flex;
+      align-items: baseline;
+      gap: .5rem;
+      font-size: 1.125rem;
+      font-weight: 700;
+  }
+
+  .temp--values li:nth-child(2) { /* Selects .min-temp container */
+      color: rgba(255, 255, 255, 0.48);
+  }
+
+  .temp .temp--values li:nth-child(1) { /* Selects .max-temp container */
+      font-size: 2.1875rem;
+  }
+
+  .temp .temp--values li:nth-child(2) { /* Selects .min-temp container */
+      font-size: 1.5625rem;
+  }
+
+  .readings {
+      display: flex;
+      gap: 1rem;
+      width: 28rem;
+      opacity: 0;
+      transition: opacity var(--def-transition-duration) ease-in-out;
+  }
+
+  .readings li {
+      border-radius: .75rem;
+      padding: 1rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .5rem;
+      width: 100%;
+      text-align: center;
+  }
+
+  .readings li p:nth-of-type(1) { /* Selects <p> with .wind-speed, etc. */
+      font-size: 0.8125rem;
+      font-weight: 700;
+  }
+
+  .readings li p:nth-of-type(2) { /* Selects <p> with "Wind", "Humidity", etc. */
+      font-size: 0.8125rem;
+      color: rgba(255, 255, 255, 0.48);
+  }
+
+  .bottom-temp {
+      position: absolute;
+      bottom: 2rem;
+      transition: opacity var(--def-transition-duration) ease-in-out;
+  }
+
+  /* --- Opened State --- */
+
+  .opened {
+      background-size: 32rem;
+      flex-basis: 32rem; /* Card is 32rem wide when open */
+      cursor: auto;
+  }
+
+  .opened .date li:nth-child(2) {
+      color: rgba(255, 255, 255, 0.48);
+  }
+
+  .opened .temp,
+  .opened .readings {
+      opacity: 1;
+  }
+
+  .opened .bottom-temp {
+      opacity: 0;
+  }
+}
+
