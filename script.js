@@ -3,24 +3,45 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchForm = document.querySelector('#search-form');
     const searchInput = document.querySelector('#search-input');
     const cityNameElement = document.querySelector('#city-name');
+    const historyDropdown = document.querySelector('#history-dropdown');
     
    
     const API_KEY = '36324a6b4a3a650821d18ca766b5d142'; 
+    const HISTORY_KEY = 'weatherAppHistory';
 
    
     searchForm.addEventListener('submit', (event) => {
         event.preventDefault(); 
         const cityName = searchInput.value.trim();
+
+        
         if (cityName) {
             fetchWeatherByCity(cityName);
+            historyDropdown.classList.remove('visible'); // Hide after search
+            searchForm.reset();
         }
+    });
+   //drop down 
+    searchInput.addEventListener('click', (event) => {
+        event.stopPropagation(); // Stop click from bubbling to the window
+        // Only show if there's history
+        if (getHistory().length > 0) {
+            historyDropdown.classList.add('visible');
+        }
+    });
+
+    //Hide dropdown if user clicks anywhere else
+    window.addEventListener('click', () => {
+        historyDropdown.classList.remove('visible');
     });
 
 
     
     addAccordionLogic();
 
-	 loadInitialWeather();
+	loadInitialWeather();
+    
+    updateHistoryDropdown(getHistory());
 
 	function loadInitialWeather() {
         const defaultCity = 'London'; 
@@ -67,9 +88,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 cityNameElement.textContent = 'Location not found';
                 return; 
             }
-
+// On successful search, save the city name and update dropdown
             const data = await response.json();
             console.log(data); 
+
+            const newCityName = data.city.name;
+            const updatedHistory = saveHistory(newCityName);
+            updateHistoryDropdown(updatedHistory);
             updateUI(data); 
 
         } catch (error) {
@@ -127,6 +152,67 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+//drop down logic
+
+function getHistory(){
+
+    const rawHistory =localStorage.getItem(HISTORY_KEY);
+    if(rawHistory){
+        return JSON.parse(rawHistory);
+
+    }
+    else{
+        return [];
+    }
+
+}
+
+function saveHistory(newCity){
+    let history =getHistory();
+    history = history.filter(city => city.toLowerCase() !== newCity.toLowerCase());
+    history.unshift(newCity);
+    history= history.slice(0,3);
+    
+
+    localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+    return history;
+}
+
+function updateHistoryDropdown(history) {
+        historyDropdown.innerHTML = ''; 
+
+        
+        if (history.length === 0) {
+    
+            return;
+        }
+
+        history.forEach(city => {
+            const li = document.createElement('li');
+            li.textContent = city;
+            
+            // Add click event to search for this city
+            li.addEventListener('click', (event) => {
+                event.stopPropagation(); 
+                searchInput.value = city;
+                fetchWeatherByCity(city);
+                historyDropdown.classList.remove('visible');
+                searchForm.reset();
+                
+            });
+            
+            historyDropdown.appendChild(li);
+        });
+    }
+
+
+
+
+
+
+
+
+
     function updateCard(cardElement, data, dayName) {
         // Getting date and format it (e.g., 10/28)
         const dateObj = new Date(data.dt_txt || data.date);
