@@ -17,6 +17,9 @@
 
       --color-thunderstorms: #101C29;
       --color-thunderstorms-shade: #0e1925;
+
+      --color-alert-heat: #d9534f; 
+      --color-alert-cold: #5bc0de;
   }
 
   html {
@@ -45,6 +48,57 @@
       margin: 0;
       padding: 0;
   }
+
+
+  /* WEATHER ALERT */
+  #weather-alert {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background-color: var(--color-alert-heat);
+    color: white;
+    text-align: center;
+    font-weight: 700;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    
+    /* Hidden by default */
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+}
+
+#weather-alert.show {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* Alert  for cold */
+#weather-alert.cold {
+    background-color: var(--color-alert-cold);
+    color: #111;
+}
+
+#close-alert {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1;
+}
+#weather-alert.cold #close-alert {
+    color: #111;
+}
+
+
+
 
    #search-form-container {
       position: relative; 
