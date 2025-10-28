@@ -4,16 +4,21 @@ document.addEventListener('DOMContentLoaded', () => {
     const searchInput = document.querySelector('#search-input');
     const cityNameElement = document.querySelector('#city-name');
     const historyDropdown = document.querySelector('#history-dropdown');
+
+     const alertElement = document.getElementById('weather-alert');
+    const alertText = alertElement.querySelector('span');
+    const closeAlertButton = document.getElementById('close-alert');
+
+
     
-   
     const API_KEY = '36324a6b4a3a650821d18ca766b5d142'; 
     const HISTORY_KEY = 'weatherAppHistory';
-
-   
+    
+    
     searchForm.addEventListener('submit', (event) => {
         event.preventDefault(); 
         const cityName = searchInput.value.trim();
-
+        
         
         if (cityName) {
             fetchWeatherByCity(cityName);
@@ -21,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
             searchForm.reset();
         }
     });
-   //drop down 
+    //drop down 
     searchInput.addEventListener('click', (event) => {
         event.stopPropagation(); // Stop click from bubbling to the window
         // Only show if there's history
@@ -29,14 +34,18 @@ document.addEventListener('DOMContentLoaded', () => {
             historyDropdown.classList.add('visible');
         }
     });
-
-    //Hide dropdown if user clicks anywhere else
-    window.addEventListener('click', () => {
-        historyDropdown.classList.remove('visible');
-    });
-
-
     
+    //Hide dropdown if user clicks anywhere else
+        window.addEventListener('click', () => {
+            historyDropdown.classList.remove('visible');
+        });
+        
+        //closes the alert on extreme temp. 
+        closeAlertButton.addEventListener('click', () => {
+            alertElement.classList.remove('show');
+        });
+        
+        
     addAccordionLogic();
 
 	loadInitialWeather();
@@ -137,6 +146,31 @@ document.addEventListener('DOMContentLoaded', () => {
         const todayData = allDailyForecasts[todayDataIndex];
         const todayCard = document.querySelector('.accordion--item.today');
         updateCard(todayCard, todayData, 'Today');
+
+        // 1. Getting today's max temperature
+        const todayMaxTemp = Math.round(todayData.maxTemp);
+        
+        // 2. Checking if it's over 40
+        if (todayMaxTemp > 40) {
+            // heat warning message
+            alertText.innerHTML = `🔥 <strong>Heat Warning:</strong> Temperature may reach ${todayMaxTemp}°C. Stay hydrated!`;
+            // Adding .show class to make it slide down
+            alertElement.classList.add('show');
+            // Removing .cold class to make sure it's red
+            alertElement.classList.remove('cold');
+        
+        // 3. Checking if it's below 0
+        } else if (todayMaxTemp < 0) {
+            // cold warning message
+            alertText.innerHTML = `❄️ <strong>Cold Warning:</strong> Temperature may drop to ${todayMaxTemp}°C. Bundle up!`;
+            // Adding .show to make it slide down and .cold to make it blue
+            alertElement.classList.add('show', 'cold');
+        
+        // 4. Otherwise (if temp is normal)
+        } else {
+            // Remove .show to hide the bar
+            alertElement.classList.remove('show');
+        }
 
         // --- 5. Updating the 5-Day Forecast Cards ---
         const forecastCards = document.querySelectorAll('.accordion--item:not(.today)');
