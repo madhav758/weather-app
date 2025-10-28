@@ -46,12 +46,21 @@
       padding: 0;
   }
 
+   #search-form-container {
+      position: relative; 
+      display: flex;
+      justify-content: center;
+      padding: 4rem 0 0 0; 
+      z-index: 10; 
+  }
+
   #search-form{
       display: flex;
       justify-content: center;
       align-items: center;
       padding: 4rem 0;
       gap: 0.5rem;
+     
   }
   #search-form input{
       border-radius: 99999999px; 
@@ -61,18 +70,52 @@
   }
   #search-form button{
       border-radius: 9999px;
-      border: none;           /* Remove default button border */
+      border: none;           
       padding: 0.75rem 1.5rem;
-      background-color: #007bff; /* Example background color */
+      background-color: #007bff; 
       color: white;
       font-size: 1rem;
       cursor: pointer; 
   }
    #search-form button:hover{
       
-      color: #007bff; /* Example background color */
+      color: #007bff; 
       background-color: white;
       
+  }
+  /* drop down */
+
+   #history-dropdown {
+      display: none; /* Hide by default */
+      position: absolute;
+      top: 100%; /* Position right below the search bar container */
+      left: 50%; /* Center horizontally */
+      transform: translateX(-50%); /* Fine-tune centering */
+      width: calc(100% - 2rem); /* Make it slightly smaller than the form */
+      max-width: 300px; /* Max width */
+      background-color: var(--color-rainy); /* Dark background */
+      border-radius: 0 0 0.75rem 0.75rem; /* Rounded bottom corners */
+      overflow: hidden;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  #history-dropdown.visible {
+      display: block; /* Show when .visible class is added */
+  }
+
+  #history-dropdown li {
+      padding: 0.75rem 1.25rem;
+      cursor: pointer;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--color-rainy-shade);
+  }
+
+  #history-dropdown li:last-child {
+      border-bottom: none;
+  }
+
+  #history-dropdown li:hover {
+      background-color: var(--color-rainy-shade);
   }
 
   #page-title {
